@@ -3,6 +3,8 @@
 Description=Flop-Pi: máquina virtual en el kiosco / virtual machine in the kiosk
 After=systemd-udev-settle.service user@1000.service
 Wants=systemd-udev-settle.service user@1000.service
+# Al arrancar el kiosco se cierra el logo de arranque / The boot logo is stopped when the kiosk starts
+Conflicts=flop-pi-logo.service
 
 [Service]
 Type=simple

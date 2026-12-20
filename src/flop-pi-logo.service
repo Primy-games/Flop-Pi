@@ -1,0 +1,17 @@
+[Unit]
+# Logo Flop-Pi a pantalla completa desde el arranque / Flop-Pi logo full screen from boot
+DefaultDependencies=no
+After=local-fs.target
+Before=flop-pi.service
+
+[Service]
+Type=simple
+ExecStart=/bin/sh -c "tail -f /dev/null | /usr/bin/fbi -T 1 -d /dev/fb0 -noverbose -a /usr/share/flop-pi/logo.png"
+StandardInput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+Restart=no
+
+[Install]
+WantedBy=sysinit.target
